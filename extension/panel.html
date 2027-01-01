@@ -14,10 +14,10 @@
         <img src="icons/rafiq.svg" alt="" width="30" height="30">رفيق
       </div>
       <div class="actions">
-        <button id="clear" data-icon="Trash2" aria-label="حذف وتفريغ المحادثة الحالية" data-tooltip="حذف وتفريغ المحادثة الحالية" hidden><span class="clear-label">حذف</span></button>
-        <button id="historyBtn" data-icon="NotebookPen" aria-label="دفتر البحث والأوامر"></button>
-        <button id="theme" data-icon="Moon" aria-label="الوضع الداكن"></button>
-        <button id="settings" data-icon="Settings" aria-label="الإعدادات"></button>
+        <button id="clear" data-icon="Trash2" aria-label="حذف وتفريغ المحادثة الحالية" data-hover-label="حذف" data-tooltip="حذف وتفريغ المحادثة الحالية" hidden></button>
+        <button id="historyBtn" data-icon="NotebookPen" aria-label="دفتر البحث والأوامر" data-hover-label="الدفتر" data-tooltip="دفتر البحث والأوامر"></button>
+        <button id="theme" data-icon="Moon" aria-label="الوضع الداكن" data-hover-label="المظهر" data-tooltip="تبديل الوضع الفاتح والداكن"></button>
+        <button id="settings" data-icon="Settings" aria-label="الإعدادات" data-hover-label="إعدادات" data-tooltip="إعدادات رفيق"></button>
       </div>
     </header>
     <nav id="modeSegmented" aria-label="وضع رفيق">
@@ -97,19 +97,19 @@
         <textarea id="prompt" aria-label="رسالتك" rows="2" placeholder="اسأل رفيق عن أي شيء…" dir="auto"></textarea>
         <div class="toolbar">
           <button id="read" data-icon="PanelTop" aria-label="إرفاق الصفحة الحالية">الصفحة</button>
-          <button id="shot" data-icon="Camera" aria-label="لقطة شاشة"></button>
-          <button id="attach" data-icon="Paperclip" aria-label="إرفاق ملف أو صورة"></button>
-          <button id="compareQuick" data-icon="PanelsTopLeft" aria-label="مقارنة التبويبات"></button>
+          <button id="shot" data-icon="Camera" aria-label="لقطة شاشة" data-hover-label="لقطة" data-tooltip="التقاط لقطة شاشة"></button>
+          <button id="attach" data-icon="Paperclip" aria-label="إرفاق ملف أو صورة" data-hover-label="إرفاق" data-tooltip="إرفاق صورة أو ملف"></button>
+          <button id="compareQuick" data-icon="PanelsTopLeft" aria-label="مقارنة التبويبات" data-hover-label="مقارنة" data-tooltip="مقارنة التبويبات"></button>
           <input type="file" hidden id="file" accept=".txt,.md,.csv,image/png,image/jpeg,image/webp,application/pdf">
-          <button class="primary" id="send" aria-label="إرسال" data-icon="ArrowUp"></button>
-          <button id="abort" class="danger" aria-label="إيقاف الرد" data-icon="Square" hidden></button>
+          <button class="primary" id="send" aria-label="إرسال" data-icon="ArrowUp" data-hover-label="إرسال" data-tooltip="إرسال الرسالة"></button>
+          <button id="abort" class="danger" aria-label="إيقاف الرد" data-icon="Square" data-hover-label="إيقاف" data-tooltip="إيقاف الرد" hidden></button>
         </div>
       </div>
     </footer>
   </div>
 
   <dialog id="prefs" aria-labelledby="settingsLabel">
-    <div class="heading"><h2 id="settingsLabel">الإعدادات</h2><button data-close data-icon="X" aria-label="إغلاق"></button></div>
+    <div class="heading"><h2 id="settingsLabel">الإعدادات</h2><button data-close data-icon="X" aria-label="إغلاق" data-hover-label="إغلاق" data-tooltip="إغلاق النافذة"></button></div>
     <div class="body">
       <label>المزوّد<select id="provider" dir="ltr"><option>OpenAI</option><option>Claude</option><option>Gemini</option></select></label>
       <label>مفتاح API للجلسة الحالية<input autocomplete="off" dir="ltr" id="key" type="password"></label>
@@ -139,8 +139,8 @@
     <div class="heading">
       <h2 id="modelsTitle">اختيار النموذج</h2>
       <div class="actions">
-        <button id="refreshModels" data-icon="RefreshCw" aria-label="تحديث النماذج"></button>
-        <button data-close data-icon="X" aria-label="إغلاق"></button>
+        <button id="refreshModels" data-icon="RefreshCw" aria-label="تحديث النماذج" data-hover-label="تحديث" data-tooltip="تحديث قائمة النماذج"></button>
+        <button data-close data-icon="X" aria-label="إغلاق" data-hover-label="إغلاق" data-tooltip="إغلاق النافذة"></button>
       </div>
     </div>
     <div class="catalogTop">
@@ -155,7 +155,7 @@
     </div>
   </dialog>
   <dialog id="libraryPanel" aria-labelledby="bookLabel">
-    <div class="heading"><h2 id="bookLabel">دفتر البحث والأوامر</h2><button data-close data-icon="X" aria-label="إغلاق"></button></div>
+    <div class="heading"><h2 id="bookLabel">دفتر البحث والأوامر</h2><button data-close data-icon="X" aria-label="إغلاق" data-hover-label="إغلاق" data-tooltip="إغلاق النافذة"></button></div>
     <div class="body">
       <textarea id="note" placeholder="اكتب ملاحظة أو أمرًا مخصصًا" aria-label="ملاحظة أو أمر مخصص"></textarea>
       <div class="pair"><button id="addNote" class="primary">حفظ ملاحظة</button><button id="addCommand">حفظ أمر</button></div>
