@@ -271,7 +271,9 @@ function askForShotAccess(req) {
   req.timer = setTimeout(() => discardShot(req), 60000);
 }
 async function cropScreenshot(url, rect) {
-  const bitmap=await createImageBitmap(await (await fetch(url)).blob());
+  const [header,payload]=url.split(",",2),mime=header.match(/^data:([^;,]+)/)?.[1]||"image/jpeg",binary=atob(payload),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  const bitmap=await createImageBitmap(new Blob([bytes],{type:mime}));
   const sx=bitmap.width/rect.viewportWidth,sy=bitmap.height/rect.viewportHeight;
   const x=Math.max(0,Math.floor(rect.x*sx)),y=Math.max(0,Math.floor(rect.y*sy));
   const width=Math.min(bitmap.width-x,Math.max(1,Math.ceil(rect.width*sx))),height=Math.min(bitmap.height-y,Math.max(1,Math.ceil(rect.height*sy)));
