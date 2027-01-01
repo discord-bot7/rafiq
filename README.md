@@ -1,10 +1,10 @@
-<p align="center"><img src="docs/banner.png" width="100%" alt="رفيق 1.2.1 | مساعدك العربي في الشريط الجانبي لمتصفح كروم"></p>
+<p align="center"><img src="docs/banner.png" width="100%" alt="رفيق 1.2.2 | مساعدك العربي في الشريط الجانبي لمتصفح كروم"></p>
 
 <p align="center">
-  <a href="https://github.com/discord-bot7/rafiq/releases/download/v1.2.1/Rafiq-1.2.1.zip"><img src="docs/download.png" width="260" alt="تحميل رفيق 1.2.1 بصيغة ZIP"></a>
+  <a href="https://github.com/discord-bot7/rafiq/releases/download/v1.2.2/Rafiq-1.2.2.zip"><img src="docs/download.png" width="260" alt="تحميل رفيق 1.2.2 بصيغة ZIP"></a>
 </p>
 
-<p align="center" dir="rtl"><strong>الإصدار 1.2.1</strong> · كروم 116 فأحدث على الكمبيوتر · <a href="https://github.com/discord-bot7/rafiq/releases/tag/v1.2.1">تفاصيل الإصدار</a> · <a href="extension/README.md">دليل الاستخدام</a></p>
+<p align="center" dir="rtl"><strong>الإصدار 1.2.2</strong> · كروم 116 فأحدث على الكمبيوتر · <a href="https://github.com/discord-bot7/rafiq/releases/tag/v1.2.2">تفاصيل الإصدار</a> · <a href="extension/README.md">دليل الاستخدام</a></p>
 
 <div dir="rtl">
 
@@ -12,7 +12,7 @@
 
 ### ١. نزّل رفيق وفكّ الضغط
 
-اضغط زر التحميل أعلاه، أو افتح [صفحة الإصدار](https://github.com/discord-bot7/rafiq/releases/tag/v1.2.1) واختر **Rafiq-1.2.1.zip** من قسم **Assets**. على ماك، انقر الملف مرتين. على ويندوز، اضغط بزر الفأرة الأيمن واختر **استخراج الكل**. انقل مجلد **Rafiq** إلى مكان ثابت على جهازك قبل تثبيته.
+اضغط زر التحميل أعلاه، أو افتح [صفحة الإصدار](https://github.com/discord-bot7/rafiq/releases/tag/v1.2.2) واختر **Rafiq-1.2.2.zip** من قسم **Assets**. على ماك، انقر الملف مرتين. على ويندوز، اضغط بزر الفأرة الأيمن واختر **استخراج الكل**. انقل مجلد **Rafiq** إلى مكان ثابت على جهازك قبل تثبيته.
 
 <img src="docs/folder.png" width="100%" alt="بعد فك الضغط اختر مجلد Rafiq الذي يحتوي مباشرة على manifest.json">
 
@@ -31,6 +31,10 @@
 تعرض الصورة نماذج تجريبية. تعتمد القائمة الفعلية على صلاحيات مفتاحك، وقد يفرض المزوّد رسومًا أو حدود استخدام. تحتاج إلى مفتاح يسمح بعرض النماذج وطلب الردود.
 
 ## جرّب رفيق
+
+يعرض الإصدار 1.2.2 رسائلك وردود رفيق بخلفيات مختلفة وخط أكبر في المظهرين الفاتح والداكن.
+
+<img src="docs/chat.png" width="600" alt="المحادثة في الوضعين الفاتح والداكن">
 
 - **القراءة والمقارنة** — لخّص الصفحة الحالية، أو حدّد فقرة لترجمتها، أو قارن بين تبويبين إلى خمسة.
 - **التحكم بالصفحة** — افتح «التحكم بالصفحة» ثم «بدء التحكم» واختر «تعبئة خاصة». راجع النتيجة قبل تأكيد النقر على زر الموقع.

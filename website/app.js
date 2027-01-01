@@ -51,6 +51,7 @@ select(0);
 const dialog=$('#viewer');
 const tour=[
  ['light','الشريط الجانبي','افتح رفيق بجانب الصفحة واختر التلخيص أو شرح لقطة أو المقارنة بين التبويبات.'],
+ ['chat','المحادثة','تظهر رسالتك على اليمين بالأخضر، وردّ رفيق على اليسار بخلفية مختلفة.'],
  ['picker','تغيير النموذج','بعد ربط المفتاح، اضغط اسم النموذج فوق مربع الكتابة. ابحث في القائمة واختر ما يناسبك. الأسماء هنا توضيحية.'],
  ['private','التعبئة الخاصة','افتح «التحكم بالصفحة» ثم «بدء التحكم». اختر «تعبئة خاصة» واكتب القيم في البطاقة، ثم اضغط «تعبئة محلية». راجع الموقع قبل تأكيد الإرسال.'],
  ['dark','الوضع الداكن','اضغط رمز القمر أو الشمس للتبديل بين المظهرين. يتذكّر رفيق اختيارك على الجهاز.']
@@ -75,7 +76,7 @@ function display(picture){
   dialog.scrollTop=0;
 }
 $('#watch').onclick=()=>{slide=0;display()};
-$('#privacyDemo').onclick=()=>{slide=2;display()};
+$('#privacyDemo').onclick=()=>{slide=tour.findIndex(([name])=>name==='private');display()};
 $('#next').onclick=()=>{if(slide===tour.length-1)return dialog.close();slide++;display()};
 $('#prev').onclick=()=>{if(slide>0){slide--;display()}};
 $('.close').onclick=()=>dialog.close();

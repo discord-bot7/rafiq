@@ -91,10 +91,13 @@ h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.5;margin:9px 0 12px;letter-spa
 .traffic i{border-radius:50%;display:block;width:9px;height:9px;background:#ff847a}
 .traffic i:nth-child(2){background:#ffc569}.traffic i:last-child{background:#4fd496}
 #example{padding:22px;min-height:358px;display:flex;flex-direction:column}
-.ask{justify-content:center;align-self:flex-end;background:var(--soft);padding:9px 15px;border-radius:16px 16px 16px 2px;font-size:.94rem;margin-bottom:19px}
-.reply{animation:appear .45s ease both}
+.ask,.reply{padding:11px 15px;font-size:1.125rem;line-height:1.75;overflow-wrap:anywhere;box-shadow:0 2px 5px #082c2510;margin-bottom:16px}
+.ask{align-self:flex-start;max-width:90%;background:#057260;color:#fff;border-radius:19px 19px 5px 19px}
+.reply{align-self:flex-end;max-width:96%;background:#e9f0f1;color:var(--ink);border:1px solid var(--border);border-radius:19px 19px 19px 5px;animation:appear .45s ease both}
+.dark .ask{background:#076c5a}
+.dark .reply{background:#243536}
 .reply strong{color:var(--brand);font-weight:580}
-.reply p{margin:10px 0 17px;white-space:pre-line}
+.reply p{margin:8px 0 0;white-space:pre-line}
 .mock-bottom{border-top:1px solid var(--border);padding-top:12px;margin-top:auto;color:var(--muted);font-size:.875rem}
 .mock-bottom .i:last-child{margin-inline-start:auto}
 @keyframes appear{from{opacity:0;transform:translateY(6px)}}

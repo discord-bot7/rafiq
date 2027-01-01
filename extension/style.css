@@ -8,6 +8,8 @@
   --line: #dce6e3;
   --accent: #087561;
   --wash: #dff6ee;
+  --question: #057260;
+  --answer: #e9f0f1;
   --glow: #d8f3eb;
   --danger: #ad343e;
   --dangerBg: #ffebeb;
@@ -27,6 +29,8 @@
   --line: #304140;
   --accent: #77e3c3;
   --wash: #163e36;
+  --question: #076c5a;
+  --answer: #243536;
   --glow: #183e35;
   --danger: #ffadb2;
   --dangerBg: #42272c;
@@ -170,7 +174,7 @@ footer { padding: 0 var(--gutter) var(--gutter); }
 .composer:focus-within { border-color: #49b39a; box-shadow: 0 0 0 3px #32b29216; }
 #prompt {
   width: 100%;
-  font-size: 15px;
+  font-size: 17px;
   border: 0;
   padding: 4px 6px 10px;
   resize: none;
@@ -248,9 +252,31 @@ main:has(.card[data-action]) #agent #stop {
 .card label:has([type=checkbox]) { display: flex; gap: 10px; direction: ltr; flex-direction: row-reverse; justify-content: flex-end; align-items: center; cursor: pointer; }
 input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
 #log article,#library article { white-space: pre-wrap; line-height: 1.85; overflow-wrap: anywhere; }
-#log article { margin-block: 10px 18px; animation: appear .25s var(--ease); }
-article.user { background: var(--wash); border-radius: 17px 17px 5px 17px; padding: 10px 15px; width: fit-content; max-width: 88%; }
-article.assistant { padding: 0 4px; }
+#log article {
+  width: fit-content;
+  margin-block: 8px 16px;
+  padding: 11px 15px;
+  font-size: 18px;
+  line-height: 1.75;
+  box-shadow: 0 2px 5px #082c2510;
+  animation: appear .25s var(--ease);
+}
+/* Keep the speaker's side stable even when the message direction changes. */
+#log .user {
+  margin-left: auto;
+  max-width: 90%;
+  border-radius: 19px 19px 5px 19px;
+  background: var(--question);
+  color: #fff;
+}
+#log .assistant {
+  margin-right: auto;
+  max-width: 96%;
+  border-radius: 19px 19px 19px 5px;
+  background: var(--answer);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
 a { color: var(--accent); text-underline-offset: 3px; }
 dialog {
   width: min(92vw,440px);
@@ -338,7 +364,7 @@ summary { font-size: 13px; font-weight: 600; cursor: pointer; }
   .starter { padding: 8px 10px; }
   .starters { gap: 7px; }
   .options { margin-bottom: 3px; }
-  #prompt { height: 43px; }
+  #prompt { height: 46px; }
   #welcome { padding-bottom: 4px; }
 }
 @media (max-height: 550px) {
