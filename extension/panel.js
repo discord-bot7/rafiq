@@ -19,6 +19,7 @@ const button=(parent,title,fn)=>{const b=el("button",title,parent);b.onclick=run
 const local=chrome.storage.local,session=chrome.storage.session;
 let settings=(await local.get("settings")).settings||{}, history=(await local.get("history")).history||[],library=(await local.get("library")).library||[];
 let shotRequest = null;
+let dictation=null,dictationPrefix="",dictationNotice="";
 let target=null,view=null,epoch=0,source=[],attachment=[],controller=null,clipboardImages=[];
 const current=async()=>(await chrome.tabs.query({active:true,currentWindow:true}))[0];
 function host(tab){const u=new URL(tab.url);if(!/^https?:$/.test(u.protocol))throw Error("هذه الصفحة غير مدعومة");if((settings.excluded||[]).some(h=>u.hostname===h||u.hostname.endsWith("."+h)))throw Error("الموقع مستثنى");return u.origin}
@@ -269,11 +270,20 @@ function askForShotAccess(req) {
   req.waiting = true;
   req.timer = setTimeout(() => discardShot(req), 60000);
 }
-async function capture(req, retry = false) {
+async function cropScreenshot(url, rect) {
+  const bitmap=await createImageBitmap(await (await fetch(url)).blob());
+  const sx=bitmap.width/rect.viewportWidth,sy=bitmap.height/rect.viewportHeight;
+  const x=Math.max(0,Math.floor(rect.x*sx)),y=Math.max(0,Math.floor(rect.y*sy));
+  const width=Math.min(bitmap.width-x,Math.max(1,Math.ceil(rect.width*sx))),height=Math.min(bitmap.height-y,Math.max(1,Math.ceil(rect.height*sy)));
+  if(width<1||height<1){bitmap.close();throw Error("تعذّر قص المنطقة المحددة")}
+  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;canvas.getContext("2d").drawImage(bitmap,x,y,width,height,0,0,width,height);bitmap.close();return canvas.toDataURL("image/jpeg",.88);
+}
+async function capture(req, retry = false, crop = null) {
   try {
     await checkShot(req);
-    const url = await chrome.tabs.captureVisibleTab(req.tab.windowId, {format:"jpeg", quality:70});
+    let url = await chrome.tabs.captureVisibleTab(req.tab.windowId, {format:"jpeg", quality:70});
     await checkShot(req);
+    if(crop)url=await cropScreenshot(url,crop);
     const c = req.card = card("راجع لقطة الشاشة قبل إرفاقها");
     const img = el("img", "", c);
     img.src = url;
@@ -297,14 +307,31 @@ async function capture(req, retry = false) {
     throw Error("تعذّر تصوير هذه الصفحة. افتح صفحة ويب عادية وحاول مجددًا.");
   }
 }
-click("shot", async () => {
+async function startScreenshot(cropped=false) {
   discardShot();
   const tab = await current(), origin = host(tab);
   if (origin === "https://chromewebstore.google.com" || tab.url.startsWith("https://chrome.google.com/webstore"))
     throw Error("كروم يمنع التصوير على متجر الإضافات.");
   status("");
-  shotRequest = {tab, origin, epoch};
-  await capture(shotRequest);
+  const req=shotRequest={tab,origin,epoch};
+  if(cropped){
+    await checkShot(req);status("اسحب لتحديد الجزء المطلوب قصّه");
+    try{const selected=await exec(tab,"crop");if(req!==shotRequest)return;if(!selected.result){discardShot(req);status("");return}await capture(req,false,selected.result)}catch(error){discardShot(req);throw error}finally{try{await exec(tab,"restoreQuick")}catch{}}
+  }else await capture(req);
+}
+click("shot",()=>startScreenshot(false));
+click("cropShot",()=>startScreenshot(true));
+click("mic",()=>{
+  if(dictation){dictation.stop();return}
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Speech)throw Error("الإملاء الصوتي غير مدعوم في هذا المتصفح.");
+  const recognition=new Speech();dictation=recognition;dictationPrefix=$("prompt").value.trimEnd();dictationNotice="";
+  recognition.lang=settings.lang==="English"?"en-US":"ar-SA";recognition.continuous=true;recognition.interimResults=true;
+  recognition.onstart=()=>{$("mic").classList.add("recording");$("mic").setAttribute("aria-pressed","true");status("يتحول كلامك إلى نص؛ قد يستخدم Chrome خدمة التعرف الصوتي.")};
+  recognition.onresult=event=>{const words=[];for(let i=0;i<event.results.length;i++)words.push(event.results[i][0].transcript.trim());const spoken=words.filter(Boolean).join(" ");$("prompt").value=dictationPrefix+(dictationPrefix&&spoken?" ":"")+spoken;$("prompt").dispatchEvent(new Event("input",{bubbles:true}))};
+  recognition.onerror=event=>{dictationNotice=event.error==="not-allowed"?"اسمح لرفيق باستخدام الميكروفون ثم حاول مجددًا.":event.error==="no-speech"?"لم أسمع كلامًا واضحًا.":"تعذّر تشغيل الإملاء الصوتي: "+event.error};
+  recognition.onend=()=>{if(dictation===recognition)dictation=null;$("mic").classList.remove("recording");$("mic").setAttribute("aria-pressed","false");status(dictationNotice||"انتهى الإملاء. راجع النص قبل إرساله.")};
+  try{recognition.start()}catch(error){dictation=null;$("mic").classList.remove("recording");throw error}
 });
 chrome.runtime.onMessage.addListener((msg, sender) => {
   const req = shotRequest;
@@ -317,6 +344,7 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
 });
 async function send(){
   if(controller)throw Error("انتظر الرد أو اضغط إيقاف");
+  if(dictation)dictation.stop();
 
   const q=$("prompt").value.trim(),mode=$("mode").value,files=[...$("file").files],t=target,v=view,token=epoch;
   if(!q&&mode==="محادثة"&&!source.length&&!files.length&&!attachment.length)throw Error("اكتب طلبًا أولًا");
@@ -435,7 +463,7 @@ function setBusy(busy) {
   $("send").hidden = busy;
   $("abort").hidden = !busy;
   $("prompt").readOnly = busy;
-  for (const id of ["modelPicker","attach","read","shot","mode","settings","compareQuick"]) $(id).disabled = busy;
+  for (const id of ["modelPicker","attach","read","shot","cropShot","mic","mode","settings","compareQuick"]) $(id).disabled = busy;
 }
 
 const previewURLs=new Map();
