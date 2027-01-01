@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="tile" x1="0.24" y1="0" x2="0.7" y2="1">
+      <stop stop-color="#0fb398"/>
+      <stop offset=".58" stop-color="#038373"/>
+      <stop offset="1" stop-color="#015349"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="1" x2=".89" y2=".04">
+      <stop stop-color="#76f4ce"/>
+      <stop offset="1" stop-color="#edfff9"/>
+    </linearGradient>
+    <linearGradient id="crease" x1="0" y1="1" x2=".8" y2=".22">
+      <stop stop-color="#23b598"/>
+      <stop offset="1" stop-color="#067564"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="32" fill="url(#tile)"/>
+  <path fill="#baffdf" d="M33 12C35 23 37 25 48 27C37 29 35 31 33 42C31 31 29 29 18 27C29 25 31 23 33 12Z"/>
+  <path fill="#66e8c5" d="M50 100L75 84 61 73Z"/>
+  <path fill="url(#crease)" d="M43 68L50 100 106 21Z"/>
+  <path fill="url(#wing)" d="M18 54L101 20Q106 18 108 21L44 70 18 61Q11 58 18 54Z"/>
+  <path fill="#fff" d="M55 76L107 20Q110 21 109 26L86 104Q84 111 79 106Z"/>
+  <path fill="#a3ffe0" d="M44 70L107 20 49 72 50 100Z"/>
+</svg>

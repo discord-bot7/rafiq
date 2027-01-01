@@ -1,0 +1,21 @@
+{
+  "manifest_version":3,"minimum_chrome_version":"116","name":"رفيق | Rafiq","version":"1.2.1",
+  "description":"محادثة وقراءة وتحكم محلي بالصفحة من الشريط الجانبي.",
+  "permissions":["sidePanel","activeTab","scripting","storage","tabs"],
+  "host_permissions":["https://api.openai.com/*","https://api.anthropic.com/*","https://generativelanguage.googleapis.com/*"],
+  "optional_host_permissions":["https://*/*","http://*/*"],
+  "icons":{
+    "16":"icons/rafiq-16.png","32":"icons/rafiq-32.png","48":"icons/rafiq-48.png",
+    "64":"icons/rafiq-64.png","128":"icons/rafiq-128.png","256":"icons/rafiq-256.png","512":"icons/rafiq-512.png"
+  },
+  "action":{
+    "default_title":"رفيق",
+    "default_icon":{
+      "16":"icons/rafiq-16.png","20":"icons/rafiq-20.png","24":"icons/rafiq-24.png",
+      "32":"icons/rafiq-32.png","40":"icons/rafiq-40.png","48":"icons/rafiq-48.png"
+    }
+  },
+  "background":{"service_worker":"background.js"},
+  "side_panel":{"default_path":"panel.html"},
+  "content_security_policy":{"extension_pages":"script-src 'self'; object-src 'none'; connect-src https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com"}
+}

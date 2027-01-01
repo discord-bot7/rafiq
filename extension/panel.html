@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="icons/rafiq-32.png">
+  <title>رفيق</title>
+</head>
+<body>
+  <div class="app" id="appRoot" data-mode="chat">
+    <header>
+      <div class="brand">
+        <img src="icons/rafiq.svg" alt="" width="30" height="30">رفيق
+      </div>
+      <div class="actions">
+        <button id="clear" data-icon="Trash2" aria-label="مسح المحادثة" hidden></button>
+        <button id="historyBtn" data-icon="NotebookPen" aria-label="دفتر البحث والأوامر"></button>
+        <button id="theme" data-icon="Moon" aria-label="الوضع الداكن"></button>
+        <button id="settings" data-icon="Settings" aria-label="الإعدادات"></button>
+      </div>
+    </header>
+    <nav id="modeSegmented" aria-label="وضع رفيق">
+      <i aria-hidden="true"></i>
+      <button id="chatTab" data-icon="MessageCircle" aria-pressed="true">المحادثة</button>
+      <button id="agentTab" data-icon="MousePointer2" aria-pressed="false">التحكم بالصفحة</button>
+    </nav>
+    <main>
+      <section id="welcome">
+        <svg viewBox="0 0 240 132" class="hero" aria-hidden="true">
+          <defs>
+            <linearGradient id="wing" x1="0" y1="0.75" x2="1" y2="0">
+              <stop stop-color="#30bc9b"/><stop offset=".5" stop-color="#74e3c5"/><stop offset="1" stop-color="#b1f6dc"/>
+            </linearGradient>
+            <linearGradient id="front" x1="0" y1="1" x2=".75" y2="0">
+              <stop stop-color="#048671"/><stop offset=".52" stop-color="#14b49c"/><stop offset="1" stop-color="#76e2c4"/>
+            </linearGradient>
+            <linearGradient id="fold" x1="0" y1="1" x2="1" y2="0">
+              <stop stop-color="#126158"/><stop offset="1" stop-color="#3dc9aa"/>
+            </linearGradient>
+            <radialGradient id="shade">
+              <stop stop-color="#08755f" stop-opacity=".16"/><stop offset="1" stop-color="#0e8979" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="126" cy="117" rx="49" ry="6" fill="url(#shade)"/>
+          <path class="trail" d="M13 74C20 114 77 111 71 86C64 61 26 92 53 108Q77 123 109 85"/>
+          <g class="plane">
+            <path fill="url(#fold)" d="M103 65 110 97 177 15Z"/>
+            <path fill="#087564" d="M110 97 143 81 123 68Z"/>
+            <path fill="url(#wing)" d="M66 50 174 14Q177 13 178 15L104 67 66 55Q60 52 66 50Z"/>
+            <path fill="url(#front)" d="M117 73 178 15Q179 15 178 19L151 102Q150 105 147 103Z"/>
+            <path fill="#d4fff2" d="M104 67 178 15 109 69 110 97Z"/>
+            <path fill="#ffffff" opacity=".57" d="M117 73 178 15 120 73 150 103Z"/>
+          </g>
+          <path class="spark" d="M73 14q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10"/>
+          <path class="spark" d="M188 62q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8"/>
+          <g fill="#81c9b3"><circle cx="97" cy="15" r="2"/><circle cx="206" cy="48" r="2.7"/><circle cx="46" cy="53" r="2.5"/></g>
+        </svg>
+        <h1>كيف أقدر أساعدك؟</h1>
+        <div class="starters">
+          <button class="starter" id="starterSummary" data-icon="FileText">لخّص الصفحة الحالية</button>
+          <button class="starter" id="starterShot" data-icon="ScanLine">اشرح لقطة شاشة</button>
+          <button class="starter" id="compare" data-icon="PanelsTopLeft">قارن بين التبويبات</button>
+        </div>
+      </section>
+      <section id="agent">
+        <div id="start">
+          <div class="pointer" data-icon="MousePointer2"></div>
+          <h1>التحكم بالصفحة</h1>
+          <p>شغّل التحكم للتنقّل وتعبئة الحقول في التبويب الحالي. راجع الإجراء قبل الإرسال.</p>
+          <button id="bind" class="primary" data-icon="Pointer">بدء التحكم</button>
+        </div>
+        <div id="control"></div>
+        <button id="stop" class="danger" data-icon="CircleStop">إيقاف التحكم</button>
+      </section>
+      <section id="log" aria-live="polite"></section>
+      <div id="cards"></div>
+    </main>
+    <footer>
+      <div id="status" role="status"></div>
+      <div class="options">
+        <button id="modelPicker" aria-label="تغيير النموذج" aria-haspopup="dialog">
+          <i></i><bdi id="activeModel" dir="ltr"></bdi><svg class="icon"><use href="icons.svg#ChevronDown"/></svg>
+        </button>
+        <label class="mode" data-icon="SlidersHorizontal">
+          <span id="modeLabel">أدوات</span>
+          <svg class="icon"><use href="icons.svg#ChevronDown"/></svg>
+          <select id="mode" aria-label="أدوات المحادثة">
+            <option>محادثة</option><option>تلخيص سريع مع المصادر</option><option>تلخيص تفصيلي مع المصادر</option>
+            <option>شرح التحديد</option><option>ترجمة التحديد</option><option>تصحيح التحديد</option>
+            <option>إعادة صياغة التحديد</option><option>صياغة رد</option><option>أسئلة وبطاقات مراجعة</option>
+          </select>
+        </label>
+      </div>
+      <div class="composer">
+        <div id="attachments"></div>
+        <textarea id="prompt" aria-label="رسالتك" rows="2" placeholder="اسأل رفيق عن أي شيء…" dir="auto"></textarea>
+        <div class="toolbar">
+          <button id="read" data-icon="PanelTop" aria-label="إرفاق الصفحة الحالية">الصفحة</button>
+          <button id="shot" data-icon="Camera" aria-label="لقطة شاشة"></button>
+          <button id="attach" data-icon="Paperclip" aria-label="إرفاق ملف أو صورة"></button>
+          <button id="compareQuick" data-icon="PanelsTopLeft" aria-label="مقارنة التبويبات"></button>
+          <input type="file" hidden id="file" accept=".txt,.md,.csv,image/png,image/jpeg,image/webp,application/pdf">
+          <button class="primary" id="send" aria-label="إرسال" data-icon="ArrowUp"></button>
+          <button id="abort" class="danger" aria-label="إيقاف الرد" data-icon="Square" hidden></button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="prefs" aria-labelledby="settingsLabel">
+    <div class="heading"><h2 id="settingsLabel">الإعدادات</h2><button data-close data-icon="X" aria-label="إغلاق"></button></div>
+    <div class="body">
+      <label>المزوّد<select id="provider" dir="ltr"><option>OpenAI</option><option>Claude</option><option>Gemini</option></select></label>
+      <label>مفتاح API للجلسة الحالية<input autocomplete="off" dir="ltr" id="key" type="password"></label>
+      <button id="forget" class="danger" type="button" hidden>نسيان المفتاح</button>
+      <div class="modelField">
+        <span id="modelLabel">نموذج المحادثة</span>
+        <button id="chooseModel" aria-haspopup="dialog" aria-labelledby="modelLabel model">
+          <bdi id="model"></bdi><svg class="icon"><use href="icons.svg#ChevronDown"/></svg>
+        </button>
+      </div>
+      <label>لغة الرد<select id="lang"><option>العربية</option><option>English</option></select></label>
+      <details>
+        <summary>الاستهلاك وتقدير التكلفة</summary>
+        <p id="usage">لم يُسجّل استهلاك بعد</p>
+        <label>السعر بالدولار لكل مليون رمز، اختياري
+          <span class="rates"><input id="rateIn" type="number" min="0" placeholder="الإدخال"><input id="rateOut" type="number" min="0" placeholder="الإخراج"></span>
+        </label>
+      </details>
+      <details><summary>المواقع المستثناة</summary>
+        <label>اكتب نطاقًا واحدًا في كل سطر<textarea id="excluded" dir="ltr" placeholder="example.com"></textarea></label>
+      </details>
+      <p role="status" class="notice"></p>
+    </div>
+    <div class="bottom"><button id="save" class="primary" data-icon="Check">حفظ الإعدادات</button></div>
+  </dialog>
+  <dialog id="modelsDialog" aria-labelledby="modelsTitle">
+    <div class="heading">
+      <h2 id="modelsTitle">اختيار النموذج</h2>
+      <div class="actions">
+        <button id="refreshModels" data-icon="RefreshCw" aria-label="تحديث النماذج"></button>
+        <button data-close data-icon="X" aria-label="إغلاق"></button>
+      </div>
+    </div>
+    <div class="catalogTop">
+      <div><bdi id="modelsProvider"></bdi><span id="modelCount"></span></div>
+      <input type="search" id="modelSearch" dir="auto" placeholder="ابحث عن نموذج" aria-label="ابحث عن نموذج" autocomplete="off" autofocus>
+    </div>
+    <p id="catalogStatus" role="status"></p>
+    <div id="modelList" role="group" aria-label="نماذج المحادثة"></div>
+    <div class="catalogFooter">
+      <p>حسب صلاحيات مفتاح API. قد تنطبق حدود استخدام أو رسوم إضافية.</p>
+      <button id="modelSettings" data-icon="Settings2">إعدادات المزوّد</button>
+    </div>
+  </dialog>
+  <dialog id="libraryPanel" aria-labelledby="bookLabel">
+    <div class="heading"><h2 id="bookLabel">دفتر البحث والأوامر</h2><button data-close data-icon="X" aria-label="إغلاق"></button></div>
+    <div class="body">
+      <textarea id="note" placeholder="اكتب ملاحظة أو أمرًا مخصصًا" aria-label="ملاحظة أو أمر مخصص"></textarea>
+      <div class="pair"><button id="addNote" class="primary">حفظ ملاحظة</button><button id="addCommand">حفظ أمر</button></div>
+      <button id="quote" data-icon="TextQuote">حفظ التحديد مع المصدر</button>
+      <p role="status" class="notice"></p>
+      <div id="library"></div>
+    </div>
+  </dialog>
+  <dialog id="confirmClear" aria-labelledby="clearLabel">
+    <div class="heading"><h2 id="clearLabel">مسح المحادثة؟</h2></div>
+    <div class="body">
+      <p>ستُحذف رسائل هذه المحادثة من جهازك.</p>
+      <div class="pair"><button id="erase" class="danger" data-icon="Trash2">مسح</button><button data-close autofocus>إلغاء</button></div>
+    </div>
+  </dialog>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
