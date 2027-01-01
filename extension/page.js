@@ -16,7 +16,7 @@ export function pageAction(origin,op,arg={}){
     const head=make("header","head","",panel);const mark=make("span","mark","",head);logo(mark);const title=make("div","title","",head);make("strong","","سؤال سريع",title);make("small","","مع النموذج المحدد في رفيق",title);const close=make("button","close","×",head);close.type="button";close.setAttribute("aria-label","إغلاق سؤال سريع");
     const selected=make("div","selected","",panel),selectedText=make("div","selectedText","",selected),selectedImages=make("div","selectedImages","",selected);const full=make("button","fullBtn","عرض النص كاملًا",selected);full.type="button";
     const suggestions=make("div","suggestions","",panel),messages=make("div","messages","",panel),composer=make("form","composer","",panel),input=make("textarea","","",composer);input.rows=1;input.placeholder="اسأل عن التحديد…";input.setAttribute("aria-label","سؤالك عن التحديد");const send=make("button","send","➤",composer);send.type="submit";send.setAttribute("aria-label","إرسال السؤال");
-    root.append(style);document.documentElement.append(host);
+    root.append(style);document.documentElement.append(host);globalThis.__rafQuickHost=host;
     let snapshot=null,thread=[],open=false;
     const position=(el,x,y,w,h)=>{el.style.left=Math.max(12,Math.min(innerWidth-w-12,x))+"px";el.style.top=Math.max(12,Math.min(innerHeight-h-12,y))+"px"};
     function getSelectionSnapshot(){
@@ -43,6 +43,22 @@ export function pageAction(origin,op,arg={}){
     document.addEventListener("pointerup",()=>setTimeout(updateSelection,80),true);document.addEventListener("keyup",e=>{if(["Shift","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))setTimeout(updateSelection,40)},true);document.addEventListener("selectionchange",()=>{if(!open)setTimeout(updateSelection,100)},true);
     return true;
   }
+  if(op==="crop"){
+    const quickHost=globalThis.__rafQuickHost;if(quickHost){globalThis.__rafQuickVisibility=quickHost.style.visibility;quickHost.style.visibility="hidden"}
+    return new Promise(resolve=>{
+      const layer=document.createElement("div"),root=layer.attachShadow({mode:"closed"}),style=document.createElement("style");
+      style.textContent=`:host{position:fixed;inset:0;z-index:2147483647}*{box-sizing:border-box}.shade{position:absolute;inset:0;cursor:crosshair;background:#071b1880}.hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);padding:11px 16px;border:1px solid #ffffff30;border-radius:15px;background:#087561;color:#fff;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;box-shadow:0 10px 30px #001b1740;white-space:nowrap;pointer-events:none}.cancel{position:absolute;top:18px;right:18px;width:42px;height:42px;border:1px solid #ffffff44;border-radius:14px;background:#1b2627;color:#edf7f4;font:26px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer}.cancel:hover{background:#304140}.rect{position:fixed;display:none;border:2px dashed #77e3c3;background:#77e3c322;box-shadow:0 0 0 1px #08756180;pointer-events:none}`;
+      const shade=document.createElement("div"),hint=document.createElement("div"),cancel=document.createElement("button"),rect=document.createElement("div");shade.className="shade";hint.className="hint";hint.textContent="اسحب لتحديد الجزء الذي تريد قصّه";cancel.className="cancel";cancel.type="button";cancel.textContent="×";cancel.setAttribute("aria-label","إلغاء القص");rect.className="rect";root.append(style,shade,hint,cancel,rect);document.documentElement.append(layer);
+      let start=null,finished=false;const timer=setTimeout(()=>finish(null),60000);
+      function finish(value){if(finished)return;finished=true;clearTimeout(timer);document.removeEventListener("keydown",escape,true);layer.remove();resolve(value)}
+      function escape(e){if(e.key==="Escape"){e.preventDefault();finish(null)}}
+      document.addEventListener("keydown",escape,true);cancel.addEventListener("click",()=>finish(null));
+      shade.addEventListener("pointerdown",e=>{if(e.button!==0)return;start={x:e.clientX,y:e.clientY};rect.style.display="block";rect.style.left=start.x+"px";rect.style.top=start.y+"px";rect.style.width="0px";rect.style.height="0px";shade.setPointerCapture(e.pointerId);e.preventDefault()});
+      shade.addEventListener("pointermove",e=>{if(!start)return;const left=Math.min(start.x,e.clientX),top=Math.min(start.y,e.clientY);rect.style.left=left+"px";rect.style.top=top+"px";rect.style.width=Math.abs(e.clientX-start.x)+"px";rect.style.height=Math.abs(e.clientY-start.y)+"px"});
+      shade.addEventListener("pointerup",e=>{if(!start)return;const x=Math.min(start.x,e.clientX),y=Math.min(start.y,e.clientY),width=Math.abs(e.clientX-start.x),height=Math.abs(e.clientY-start.y);if(width<12||height<12){start=null;rect.style.display="none";return}finish({x,y,width,height,viewportWidth:innerWidth,viewportHeight:innerHeight})});
+    });
+  }
+  if(op==="restoreQuick"){if(globalThis.__rafQuickHost)globalThis.__rafQuickHost.style.visibility=globalThis.__rafQuickVisibility||"";delete globalThis.__rafQuickVisibility;return true}
   const inputs="input:not([type]), input:is([type=text],[type=email],[type=password],[type=search],[type=tel],[type=url],[type=number]),textarea";
   const visible=e=>e.isConnected&&!e.disabled&&!e.readOnly&&e.getClientRects().length&&getComputedStyle(e).visibility==="visible";
   const text=e=>(e.labels?.[0]?.textContent||e.getAttribute("aria-label")||e.placeholder||e.innerText||e.name||e.type||e.tagName).trim().slice(0,80);
