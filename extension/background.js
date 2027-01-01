@@ -21,7 +21,9 @@ chrome.action.onClicked.addListener(tab => {
 
 async function selectionImage(windowId, rect, viewport) {
   const dataUrl = await chrome.tabs.captureVisibleTab(windowId, {format:"png"});
-  const image = await createImageBitmap(await (await fetch(dataUrl)).blob());
+  const [header,payload]=dataUrl.split(",",2),mime=header.match(/^data:([^;,]+)/)?.[1]||"image/png",binary=atob(payload),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  const image = await createImageBitmap(new Blob([bytes],{type:mime}));
   const scaleX = image.width / viewport.width, scaleY = image.height / viewport.height;
   const x = Math.max(0, Math.floor((rect.x - viewport.scrollX) * scaleX));
   const y = Math.max(0, Math.floor((rect.y - viewport.scrollY) * scaleY));
