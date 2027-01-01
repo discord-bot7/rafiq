@@ -430,3 +430,4 @@ button:active:not(:disabled):not(.starter):not(.message-actions button) { box-sh
 #refreshModels { --hover-size: 84px; }
 button:hover:not(:disabled):not(.starter):not(.message-actions button) { box-shadow: var(--lift); transform: translateY(-1px); }
 button:active:not(:disabled):not(.starter):not(.message-actions button) { box-shadow: none; transform: scale(.96); }
+#send.expand-hover:hover,#send.expand-hover:focus-visible,#abort.expand-hover:hover,#abort.expand-hover:focus-visible { flex-basis: var(--hover-size); width: var(--hover-size); }
