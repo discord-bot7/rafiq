@@ -383,3 +383,12 @@ summary { font-size: 13px; font-weight: 600; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation: none !important; transition: none !important; }
 }
+
+#log article { position: relative; transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease; }
+#log article:hover { box-shadow: 0 8px 24px #082c251b; transform: translateY(-1px); }
+.message-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.message-actions { display: flex; justify-content: flex-end; gap: 5px; margin-top: 4px; opacity: 0; transform: translateY(3px); pointer-events: none; transition: opacity .16s ease, transform .16s ease; }
+#log article:hover .message-actions, #log article:focus-within .message-actions { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.message-actions button { display: inline-flex; align-items: center; justify-content: center; min-width: 29px; min-height: 27px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 9px; background: color-mix(in srgb, var(--paper) 86%, transparent); color: var(--secondary); font: inherit; font-size: 11px; cursor: pointer; transition: color .16s ease, background .16s ease, transform .16s ease; }
+.message-actions button:hover { color: var(--accent); background: var(--wash); transform: translateY(-1px); }
+@media (hover: none) { .message-actions { opacity: 1; transform: none; pointer-events: auto; } }
