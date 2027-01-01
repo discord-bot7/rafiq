@@ -1,8 +1,17 @@
 import {generate} from "./providers.js";
+import {pageAction} from "./page.js";
 
 // A toolbar click grants activeTab. Side-panel buttons alone cannot renew it.
 chrome.sidePanel.setPanelBehavior({openPanelOnActionClick:false});
 chrome.action.onClicked.addListener(tab => {
+  // Install the selection affordance from the trusted toolbar gesture itself.
+  // activeTab is available here even if the side panel has not finished loading.
+  try {
+    const origin = new URL(tab.url).origin;
+    if (/^https?:$/.test(new URL(tab.url).protocol)) {
+      chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[origin,"quick"]}).catch(()=>{});
+    }
+  } catch {}
   chrome.sidePanel.open({windowId:tab.windowId}).catch(() => {});
   // Only a panel already waiting for this particular tab can resume a capture.
   chrome.runtime.sendMessage({
