@@ -55,20 +55,24 @@ export async function listModels(provider, key, signal) {
 export function build(provider,model,key,text,attachment){
   if(!model || !modelId.test(model))throw Error("اختر نموذجًا من القائمة");
   const headers=auth(provider,key);
-  let url,body;const a=attachment;
+  let url,body;const files=attachment==null?[]:Array.isArray(attachment)?attachment:[attachment];
   if(provider==="OpenAI"){
     url="https://api.openai.com/v1/responses";
     const content=[{type:"input_text",text}];
-    if(a)content.push(a.mime==="application/pdf"?{type:"input_file",filename:"document.pdf",file_data:a.url}:{type:"input_image",image_url:a.url});
+    for(const file of files) content.push(file.mime==="application/pdf"
+      ? {type:"input_file",filename:file.name||"document.pdf",file_data:file.url}
+      : {type:"input_image",image_url:file.url});
     body={model,store:false,input:[{role:"user",content}],stream:true};
   }else if(provider==="Claude"){
     url="https://api.anthropic.com/v1/messages";
     const content=[{type:"text",text}];
-    if(a)content.push({type:a.mime==="application/pdf"?"document":"image",source:{type:"base64",media_type:a.mime,data:a.url.split(",")[1]}});
+    for(const file of files) content.push({type:file.mime==="application/pdf"?"document":"image",
+      source:{type:"base64",media_type:file.mime,data:file.url.split(",")[1]}});
     body={model,max_tokens:2048,messages:[{role:"user",content}],stream:true};
   }else if(provider==="Gemini"){
     url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":streamGenerateContent?alt=sse";
-    const parts=[{text}];if(a)parts.push({inlineData:{mimeType:a.mime,data:a.url.split(",")[1]}});
+    const parts=[{text}];
+    for(const file of files) parts.push({inlineData:{mimeType:file.mime,data:file.url.split(",")[1]}});
     body={contents:[{role:"user",parts}]};
   }else throw Error("مزود غير صالح");
   return {url,headers,body};
