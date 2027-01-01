@@ -392,3 +392,6 @@ summary { font-size: 13px; font-weight: 600; cursor: pointer; }
 .message-actions button { display: inline-flex; align-items: center; justify-content: center; min-width: 29px; min-height: 27px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 9px; background: color-mix(in srgb, var(--paper) 86%, transparent); color: var(--secondary); font: inherit; font-size: 11px; cursor: pointer; transition: color .16s ease, background .16s ease, transform .16s ease; }
 .message-actions button:hover { color: var(--accent); background: var(--wash); transform: translateY(-1px); }
 @media (hover: none) { .message-actions { opacity: 1; transform: none; pointer-events: auto; } }
+
+button:hover:not(:disabled):not(.starter):not(.message-actions button) { box-shadow: var(--lift); transform: translateY(-1px); }
+button:active:not(:disabled):not(.starter):not(.message-actions button) { box-shadow: none; transform: scale(.96); }
