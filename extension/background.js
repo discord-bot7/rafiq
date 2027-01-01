@@ -34,9 +34,9 @@ async function selectionImage(windowId, rect, viewport) {
   context.drawImage(image, x, y, width, height, 0, 0, width, height);
   image.close();
   const blob = await canvas.convertToBlob({type:"image/jpeg",quality:.88});
-  const bytes = new Uint8Array(await blob.arrayBuffer());
-  let binary = ""; for (let i=0;i<bytes.length;i+=0x8000) binary += String.fromCharCode(...bytes.subarray(i,i+0x8000));
-  return {name:"selection.jpg",mime:"image/jpeg",url:"data:image/jpeg;base64,"+btoa(binary)};
+  const outputBytes = new Uint8Array(await blob.arrayBuffer());
+  let outputBinary = ""; for (let i=0;i<outputBytes.length;i+=0x8000) outputBinary += String.fromCharCode(...outputBytes.subarray(i,i+0x8000));
+  return {name:"selection.jpg",mime:"image/jpeg",url:"data:image/jpeg;base64,"+btoa(outputBinary)};
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
