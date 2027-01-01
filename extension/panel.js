@@ -283,7 +283,7 @@ function setTheme(dark) {
   document.documentElement.classList.toggle("dark", dark);
   const toggle = $("theme");
   toggle.replaceChildren(icon(dark ? "Sun" : "Moon"));
-  toggle.title = dark ? "الوضع الفاتح" : "الوضع الداكن";
+  toggle.title = toggle.classList.contains("expand-hover") ? "" : dark ? "الوضع الفاتح" : "الوضع الداكن";
   toggle.setAttribute("aria-label", toggle.title);
 }
 
@@ -357,7 +357,8 @@ async function syncModelLabel() {
 
 document.querySelectorAll("[data-icon]").forEach(node => {
   node.prepend(icon(node.dataset.icon));
-  if (node.hasAttribute("aria-label")) node.title = node.getAttribute("aria-label");
+  if(node.dataset.hoverLabel){node.classList.add("expand-hover");const label=el("span",node.dataset.hoverLabel,node);label.className="hover-label";node.title=""}
+  else if (node.hasAttribute("aria-label")) node.title = node.getAttribute("aria-label");
 });
 document.querySelectorAll(".starter").forEach(node => node.append(icon("ArrowUpLeft")));
 document.querySelectorAll("[data-close]").forEach(node => {
