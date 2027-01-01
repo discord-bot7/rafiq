@@ -1,0 +1,84 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8fffc">
+<meta name="robots" content="noindex,nofollow">
+<title>رفيق — مساعدك الذكي في كل صفحة</title>
+<meta name="description" content="إضافة عربية لمتصفح كروم. لخّص الصفحات، وقارن التبويبات، وتحكّم في الصفحة من الشريط الجانبي.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" as="font" href="assets/readex.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+<script src="app.js" defer></script>
+</head>
+<body id="home">
+<header>
+<div class="wrap head"><a class="brand" href="#home"><img src="assets/icon.svg" alt="" width="43" height="43">رفيق</a>
+<nav id="nav"><a href="#features">المزايا</a><a href="#privacy">الخصوصية</a><a href="#install">طريقة التثبيت</a><a href="#faq">الأسئلة الشائعة</a></nav>
+<div class="tools"><a class="btn github" href="https://github.com/discord-bot7/rafiq" target="_blank" rel="noopener" dir="ltr"><img class="mono" src="assets/github.svg" alt="">GitHub</a><button class="round theme" aria-label="الوضع الداكن"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Moon"/></svg><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Sun"/></svg></button><button class="round menu" aria-label="القائمة" aria-controls="nav" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Menu"/></svg><svg class="i" aria-hidden="true"><use href="assets/ui.svg#X"/></svg></button></div>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="wrap stage">
+<div class="intro">
+<a class="version" target="_blank" rel="noopener" href="https://github.com/discord-bot7/rafiq/releases/tag/v1.2.1"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Sparkles"/></svg>الإصدار <bdi>1.2.1</bdi></a>
+<h1>رفيقك الذكي<br><span>في كل صفحة<svg viewBox="0 0 365 19" aria-hidden="true" preserveAspectRatio="none"><path d="M3 16C98 4 227 -3 362 14C225 6 117 11 3 18Z"/></svg></span></h1>
+<p>لخّص المقالات، قارن بين التبويبات، وتحكّم في الصفحة من شريط جانبي عربي في كروم.</p>
+<div class="buttons"><a class="btn primary" href="https://github.com/discord-bot7/rafiq/releases/download/v1.2.1/Rafiq-1.2.1.zip"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Download"/></svg>تحميل الإضافة <span class="file">ZIP</span></a><button class="btn outline" id="watch"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Play"/></svg>شاهد التجربة</button></div>
+</div>
+<div class="art" aria-hidden="true">
+<div class="shadow"></div>
+<svg class="flight" viewBox="0 0 640 530" fill="none">
+<defs><linearGradient id="dash"><stop stop-color="#04be99" stop-opacity="0"/><stop offset=".6" stop-color="#09b596"/><stop offset="1" stop-color="#03937b"/></linearGradient>
+<path id="flare" d="M0-23Q2-3 21 0Q2 3 0 23Q-3 3-21 0Q-3-3 0-23"/></defs>
+<path class="path" d="M-180 333C-8 523 184 501 175 391C168 314 53 371 115 430C172 485 267 414 297 365" stroke="url(#dash)" stroke-linecap="round" stroke-width="3.4" stroke-dasharray="9 12"/>
+<g class="twinkles" fill="#0fb997"><use href="#flare" transform="translate(182 100) scale(1.17)"/><use href="#flare" transform="translate(556 295) scale(.75)"/><use href="#flare" transform="translate(214 310) scale(.5)"/></g>
+<g fill="#65dcbe"><use href="#flare" transform="translate(144 76) scale(.46)"/><use href="#flare" transform="translate(585 321) scale(.39)"/><circle cx="76" cy="280" r="5"/><circle cx="501" cy="404" r="4"/><circle cx="404" cy="62" r="4"/><circle cx="238" cy="109" r="3"/></g></svg>
+<img class="plane" src="assets/plane.svg" alt="" fetchpriority="high">
+</div>
+</div></section>
+<section class="providers" aria-label="المزوّدون المدعومون"><div class="wrap providerline">
+<p>يعمل مع نماذجك المفضّلة</p>
+<div dir="ltr" class="logos">
+<div class="openai"><img class="mono" src="assets/openai.svg" alt="">OpenAI</div>
+<div class="claude"><img src="assets/claude-color.svg" alt="">Claude</div>
+<div class="gemini"><img src="assets/gemini-color.svg" alt="">Gemini</div>
+</div></div></section>
+<section class="wrap section" id="features">
+<div class="title"><span>مزايا رفيق</span><h2>كل أدواتك في شريط واحد</h2><p>اختر ميزة لاستكشافها في معاينة تفاعلية.</p></div>
+<div class="explore">
+<div class="choices" id="choices"></div>
+<div class="showcase" id="showcase">
+<div class="previewLabel"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Monitor"/></svg>معاينة توضيحية</div>
+<div class="window">
+<div class="winbar"><span class="traffic"><i></i><i></i><i></i></span><span>رفيق</span><svg class="i" aria-hidden="true"><use href="assets/ui.svg#PanelRight"/></svg></div>
+<div id="example" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+<section class="privacy" id="privacy">
+<div class="wrap priv">
+<div><span class="kicker"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#LockKeyhole"/></svg>التحكم بالصفحة</span>
+<h2>بياناتك بين يديك</h2>
+<p>اطلب من رفيق تعبئة نموذج، واكتب القيم الحساسة في بطاقة «إدخال خاص». تُكتب القيم في حقول الموقع مباشرة، من دون حفظها في المحادثة أو إرسالها لمزوّد الذكاء الاصطناعي.</p>
+<p>يمكن للموقع قراءة القيم فور تعبئتها. راجعها قبل تأكيد النقر على زر الإرسال.</p>
+<button class="btn translucent" id="privacyDemo"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Play"/></svg>شاهد خطوات التعبئة</button></div>
+<div class="secure"><section class="secret">
+<h3><svg class="i" aria-hidden="true"><use href="assets/ui.svg#LockKeyhole"/></svg> إدخال خاص <bdi>example.org</bdi></h3>
+<span>البريد الإلكتروني</span><div>••••••••••••••</div>
+<span>كلمة المرور</span><div>•••••••••</div>
+<p><svg class="i" aria-hidden="true"><use href="assets/ui.svg#ShieldCheck"/></svg>تعبئة محلية بانتظار تأكيدك</p>
+</section></div></div></section>
+<section class="wrap section install" id="install"><div class="title"><span>طريقة التثبيت</span><h2>ابدأ مع رفيق</h2><p>تحتاج إلى كروم 116 أو أحدث على الكمبيوتر وحساب له صلاحية الوصول للمستودع الخاص.</p></div>
+<div class="steps">
+<article><div><h3><svg class="i" aria-hidden="true"><use href="assets/ui.svg#FileArchive"/></svg>حمّل الإضافة وفكّ الضغط</h3><p>نزّل ملف <bdi>Rafiq-1.2.1.zip</bdi>، وفكّ الضغط عنه. انقل مجلد <bdi>Rafiq</bdi> إلى مكان ثابت على جهازك.</p><a class="btn primary" href="https://github.com/discord-bot7/rafiq/releases/download/v1.2.1/Rafiq-1.2.1.zip"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Download"/></svg>تحميل الإضافة <span class="file">ZIP</span></a></div><button class="guideimg" data-img="folder" aria-label="تكبير صورة مجلد رفيق بعد فك الضغط"><img loading="lazy" src="assets/folder.png" alt="مجلد رفيق بعد فك الضغط"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Search"/></svg></button></article><article><div><h3><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Monitor"/></svg>حمّل المجلد في كروم</h3><p>الصق العنوان أدناه في كروم. فعّل «وضع مطوّر البرامج»، ثم اختر «تحميل إضافة تم فك حزمتها» وحدّد المجلد الذي يحتوي على <bdi>manifest.json</bdi>.</p><button class="address" id="copy" dir="ltr" aria-label="نسخ عنوان الإضافات">chrome://extensions <svg class="i" aria-hidden="true"><use href="assets/ui.svg#Copy"/></svg></button><small id="copyStatus" role="status"></small></div><button class="guideimg" data-img="chrome" aria-label="تكبير صورة تفعيل وضع مطوّر البرامج وتحميل مجلد الإضافة"><img loading="lazy" src="assets/chrome.png" alt="تفعيل وضع مطوّر البرامج وتحميل مجلد الإضافة"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Search"/></svg></button></article><article><div><h3><svg class="i" aria-hidden="true"><use href="assets/ui.svg#SlidersHorizontal"/></svg>اختر المزوّد والنموذج</h3><p>ثبّت أيقونة رفيق من قائمة الإضافات. افتح الإعدادات وأدخل مفتاح <bdi>API</bdi> للمزوّد، ثم احفظ واختر نموذج المحادثة.</p></div><button class="guideimg" data-img="setup" aria-label="تكبير صورة إعداد المزوّد واختيار النموذج"><img loading="lazy" src="assets/setup.png" alt="إعداد المزوّد واختيار النموذج"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#Search"/></svg></button></article>
+</div></section>
+<section id="faq"><div class="wrap section questions"><div><span class="kicker">الأسئلة الشائعة</span><h2>قبل ما تبدأ</h2></div><div>
+<details><summary>ليش يطلع لي خطأ 404 عند التحميل؟<svg class="i" aria-hidden="true"><use href="assets/ui.svg#Plus"/></svg></summary><p>ملف ZIP موجود في مستودع GitHub خاص. سجّل دخولك بالحساب الذي يملك صلاحية الوصول إلى المستودع، ثم اضغط رابط التحميل من جديد.</p></details><details><summary>هل أحتاج اشتراكًا أو مفتاح API؟<svg class="i" aria-hidden="true"><use href="assets/ui.svg#Plus"/></svg></summary><p>للمحادثة، تحتاج مفتاحًا يسمح بعرض النماذج وطلب الردود. قائمة النماذج تعتمد على صلاحيات المفتاح. قد يفرض المزوّد رسومًا وحدود استخدام. يمكنك استخدام أدوات التحكم المحلية من دون مفتاح.</p></details><details><summary>وش ينحفظ على جهازي؟<svg class="i" aria-hidden="true"><use href="assets/ui.svg#Plus"/></svg></summary><p>تُحفظ المحادثات والملاحظات واختيار النموذج محليًا. يبقى مفتاح API في ذاكرة جلسة المتصفح، وتقدر تحذفه من الإعدادات. عند الإرسال يذهب طلبك وسياق المحادثة الأخير والمصادر والمرفقات التي اخترتها مباشرة للمزوّد.</p></details><details><summary>هل يقدر رفيق يتحكم في كل المواقع؟<svg class="i" aria-hidden="true"><use href="assets/ui.svg#Plus"/></svg></summary><p>يعمل التحكم على الصفحة الحالية بإذنك. عند الانتقال داخل الموقع اضغط «متابعة في هذه الصفحة». عند تغيّر الموقع شغّل التحكم من جديد. صفحات كروم الداخلية والإطارات المضمّنة غير مدعومة. تقدر تستثني مواقع من الإعدادات.</p></details><details><summary>كيف أحدّث الإضافة؟<svg class="i" aria-hidden="true"><use href="assets/ui.svg#Plus"/></svg></summary><p>نزّل الإصدار الجديد وفكّ الضغط. استبدل محتويات مجلد الإضافة السابق بملفات الإصدار الجديد، ثم اضغط زر إعادة التحميل في بطاقة رفيق داخل chrome://extensions.</p></details>
+</div></div></section></main>
+<footer class="wrap"><a class="brand" href="#home"><img src="assets/icon.svg" alt="" width="43" height="43">رفيق</a><a href="https://github.com/discord-bot7/rafiq/releases/tag/v1.2.1" target="_blank" rel="noopener">الإصدار <bdi>1.2.1</bdi></a><a href="https://github.com/discord-bot7/rafiq" target="_blank" rel="noopener" dir="ltr">GitHub</a><a href="https://github.com/discord-bot7/rafiq/releases/download/v1.2.1/Rafiq-1.2.1.zip">تحميل ZIP</a></footer>
+<dialog id="viewer"><div class="dlgHead"><h3 id="dlgTitle">جولة في رفيق</h3><button class="round close" aria-label="إغلاق"><svg class="i" aria-hidden="true"><use href="assets/ui.svg#X"/></svg></button></div><div id="display"></div><div class="stepnav"><button id="prev" class="btn outline">السابق</button><div id="progress"></div><button id="next" class="btn primary">التالي</button></div></dialog>
+</body></html>

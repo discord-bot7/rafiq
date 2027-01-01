@@ -1,0 +1,27 @@
+@media(max-width:1050px){
+.wrap{width:90%}nav{gap:18px;font-size:.9rem}.stage{min-height:550px}.github{padding:0 12px}.intro{width:52%}.art{left:-6%;width:54%}.buttons .btn{padding:0 16px}.explore{gap:3%}.choice{padding-inline:10px;gap:10px}.choice p{grid-column:1/-1}.priv{gap:7%}.questions{grid-template-columns:1fr 2.5fr}.showcase{padding-inline:5%}}
+@media(max-width:890px){
+.head{height:72px}.brand{font-size:1.7rem}.brand img{width:38px;height:38px}.tools{gap:9px}.menu,.menu[aria-expanded=true] .i:last-child{display:flex}.menu[aria-expanded=true] .i:first-child,nav{display:none}
+nav.open{display:grid;position:absolute;top:calc(100% + 5px);width:100%;background:var(--surface);border-radius:18px;padding:12px;gap:0;border:1px solid var(--border);box-shadow:0 15px 35px var(--shade);font-size:1rem}
+nav a{padding:9px 14px}.intro p{font-size:1.025rem}.buttons{gap:10px}.buttons .btn{font-size:.92rem;gap:7px;padding:0 13px;height:51px}.providerline{gap:3.2vw}.providerline p{padding-left:3.2vw;font-size:.95rem}.logos{gap:30px}.logos>div{font-size:1.35rem!important;gap:5px}
+.section{padding-block:75px}.questions{grid-template-columns:1fr;gap:15px}.explore{grid-template-columns:1fr 1.15fr}h1{font-size:3.4rem}.choice strong{font-size:1rem}.choice{padding-block:10px}.choice p{font-size:.96rem}
+#example{min-height:386px;padding:15px}.reply p{font-size:.94rem}.secure{padding:4px}.secret{padding:20px}}
+@media(max-width:740px){
+.stage{flex-direction:column;min-height:0;padding:44px 0 5px}.intro{width:100%;text-align:center}.intro p{font-size:1.05rem;margin:auto;max-width:420px;text-wrap:balance}
+h1{font-size:clamp(2.8rem,10.8vw,3.6rem);margin:13px 0 22px}.version{margin:auto}.buttons{justify-content:center;margin-top:23px}
+.art{position:relative;top:auto;transform:none;left:auto;width:min(94%,430px);margin:12px auto 0}
+.providerline{padding:27px 0;flex-direction:column;gap:13px;min-height:0}.providerline p{border:0;padding:0;font-size:.93rem}.logos{gap:6vw}.logos>div{font-size:clamp(1rem,4.7vw,1.4rem)!important;letter-spacing:-.5px}
+.title{margin-bottom:32px}.section,.priv{padding-block:56px}.title p,article p,details p,.privacy p{font-size:1rem}
+.explore,.priv,.steps article{grid-template-columns:1fr;gap:28px}
+.choices{display:flex;flex-direction:column}.choice b{height:36px;width:36px}.choice{grid-template-columns:36px 1fr auto;padding:10px 12px}
+.showcase{padding:18px 5% 26px;border-radius:24px}.previewLabel{margin-bottom:15px}#example{min-height:327px}
+.priv{gap:40px}.secret{transform:none}.secret p{font-size:.89rem}.steps article{padding-block:28px;gap:16px}.steps h3{font-size:1.15rem}.steps p{font-size:1rem}
+footer{justify-content:center;flex-wrap:wrap;gap:14px;font-size:.9rem}footer .brand{width:100%;justify-content:center}summary{font-size:1.02rem}}
+@media(max-width:460px){
+.head{height:64px}.tools{gap:6px}.head .brand{font-size:1.48rem;gap:7px}.head .brand img{width:34px;height:34px}
+.round{height:36px;width:36px}.github{font-size:14px;height:37px;gap:7px;padding-inline:10px}.github img{width:17px}
+.stage{padding-top:36px}.buttons .btn{height:49px;padding:0 12px;font-size:.88rem}.buttons .file{font-size:.68rem}.buttons{gap:8px}
+.intro p{font-size:1rem}.addr{font-size:.9rem}.art{width:92%;margin:7px auto 0}.choice[aria-pressed=true]{padding-block:15px}.logos{gap:5vw}
+h2{font-size:1.7rem}.steps h3{font-size:1.08rem}dialog{padding:16px}.dlgHead h3{font-size:.99rem}}
+@media(max-width:370px){.buttons .file{display:none}.buttons .btn{font-size:.84rem;padding-inline:10px}.tools{gap:5px}.logos>div{font-size:.95rem!important}h1{font-size:2.4rem}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
