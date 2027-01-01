@@ -404,3 +404,29 @@ button:active:not(:disabled):not(.starter):not(.message-actions button) { box-sh
 #clear::after { content: attr(data-tooltip); width: max-content; max-width: 240px; padding: 10px 13px; border-radius: 12px; background: #cb1640; color: #fff; box-shadow: 0 8px 22px #8e0c2c38; font-size: 13px; line-height: 1.45; text-align: center; transform: translate(-50%,-5px); }
 #clear::before { content: ""; top: calc(100% + 3px); border: 7px solid transparent; border-bottom-color: #cb1640; transform: translate(-50%,-3px); }
 #clear:hover::before,#clear:hover::after,#clear:focus-visible::before,#clear:focus-visible::after { opacity: 1; transform: translate(-50%,0); transition-delay: .25s; }
+
+.expand-hover { position: relative; z-index: 2; flex: 0 0 36px; width: 36px; overflow: visible; white-space: nowrap; transition: flex-basis .28s var(--ease), width .28s var(--ease), padding .22s var(--ease), color .18s ease, background .18s ease, box-shadow .22s ease, transform .25s var(--ease); }
+.expand-hover .hover-label { display: inline-block; max-width: 0; opacity: 0; overflow: hidden; transform: translateX(5px); transition: max-width .24s var(--ease), opacity .16s ease, transform .24s var(--ease); }
+.expand-hover:hover,.expand-hover:focus-visible { flex-basis: var(--hover-size, 88px); width: var(--hover-size, 88px); padding-inline: 9px; gap: 6px; box-shadow: var(--lift); z-index: 6; }
+.expand-hover:hover .hover-label,.expand-hover:focus-visible .hover-label { max-width: 56px; opacity: 1; transform: translateX(0); }
+.expand-hover::before,.expand-hover::after { position: absolute; left: 50%; top: calc(100% + 9px); z-index: 7; opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .2s var(--ease); transition-delay: 0s; }
+.expand-hover::after { content: attr(data-tooltip); width: max-content; max-width: 240px; padding: 10px 13px; border-radius: 12px; background: var(--accent); color: var(--paper); box-shadow: 0 8px 22px #103e3338; font-size: 13px; line-height: 1.45; text-align: center; transform: translate(-50%,-5px); }
+.expand-hover::before { content: ""; top: calc(100% + 3px); border: 7px solid transparent; border-bottom-color: var(--accent); transform: translate(-50%,-3px); }
+.expand-hover:hover::before,.expand-hover:hover::after,.expand-hover:focus-visible::before,.expand-hover:focus-visible::after { opacity: 1; transform: translate(-50%,0); transition-delay: .25s; }
+.toolbar .expand-hover::before,.toolbar .expand-hover::after { top: auto; bottom: calc(100% + 9px); }
+.toolbar .expand-hover::before { bottom: calc(100% + 3px); border-bottom-color: transparent; border-top-color: var(--accent); }
+#clear { --hover-size: 82px; }
+#clear:hover { color: var(--danger); background: var(--dangerBg); box-shadow: 0 6px 18px #cb21412c; }
+#clear::after { background: #cb1640; box-shadow: 0 8px 22px #8e0c2c38; }
+#clear::before { border-bottom-color: #cb1640; }
+#historyBtn { --hover-size: 92px; }
+#theme { --hover-size: 90px; }
+#settings { --hover-size: 92px; }
+#shot { --hover-size: 78px; }
+#attach { --hover-size: 84px; }
+#compareQuick { --hover-size: 94px; }
+#send { --hover-size: 78px; }
+#abort { --hover-size: 78px; }
+#refreshModels { --hover-size: 84px; }
+button:hover:not(:disabled):not(.starter):not(.message-actions button) { box-shadow: var(--lift); transform: translateY(-1px); }
+button:active:not(:disabled):not(.starter):not(.message-actions button) { box-shadow: none; transform: scale(.96); }
