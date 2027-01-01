@@ -107,6 +107,10 @@ header { padding: 15px var(--gutter) 13px; }
 #theme { --hover-size: 90px; }
 #settings { --hover-size: 92px; }
 #shot { --hover-size: 78px; }
+#cropShot { --hover-size: 70px; }
+#mic { --hover-size: 76px; }
+#mic.recording { color: var(--danger); background: var(--dangerBg); animation: mic-pulse 1.2s ease-in-out infinite; }
+@keyframes mic-pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--danger) 14%, transparent); } }
 #attach { --hover-size: 84px; }
 #compareQuick { --hover-size: 94px; }
 #send { --hover-size: 78px; }
