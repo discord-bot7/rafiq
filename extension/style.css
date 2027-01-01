@@ -395,3 +395,12 @@ summary { font-size: 13px; font-weight: 600; cursor: pointer; }
 
 button:hover:not(:disabled):not(.starter):not(.message-actions button) { box-shadow: var(--lift); transform: translateY(-1px); }
 button:active:not(:disabled):not(.starter):not(.message-actions button) { box-shadow: none; transform: scale(.96); }
+
+#clear { position: relative; z-index: 2; width: 36px; overflow: visible; white-space: nowrap; transition: width .28s var(--ease), padding .22s var(--ease), color .18s ease, background .18s ease, box-shadow .22s ease, transform .25s var(--ease); }
+#clear .clear-label { display: inline-block; max-width: 0; opacity: 0; overflow: hidden; transform: translateX(5px); transition: max-width .24s var(--ease), opacity .16s ease, transform .24s var(--ease); }
+#clear:hover,#clear:focus-visible { width: 82px; padding-inline: 9px; gap: 6px; box-shadow: 0 6px 18px #cb21412c; }
+#clear:hover .clear-label,#clear:focus-visible .clear-label { max-width: 34px; opacity: 1; transform: translateX(0); }
+#clear::before,#clear::after { position: absolute; left: 50%; top: calc(100% + 9px); z-index: 5; opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .2s var(--ease); transition-delay: 0s; }
+#clear::after { content: attr(data-tooltip); width: max-content; max-width: 240px; padding: 10px 13px; border-radius: 12px; background: #cb1640; color: #fff; box-shadow: 0 8px 22px #8e0c2c38; font-size: 13px; line-height: 1.45; text-align: center; transform: translate(-50%,-5px); }
+#clear::before { content: ""; top: calc(100% + 3px); border: 7px solid transparent; border-bottom-color: #cb1640; transform: translate(-50%,-3px); }
+#clear:hover::before,#clear:hover::after,#clear:focus-visible::before,#clear:focus-visible::after { opacity: 1; transform: translate(-50%,0); transition-delay: .25s; }
